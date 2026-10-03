@@ -235,14 +235,20 @@ import "../styles/project-detail.css";
             <section class="pd-section" aria-labelledby={`ss-${p.slug}`}>
               <div class="pd-section-num">07</div>
               <h2 id={`ss-${p.slug}`}>Screenshots</h2>
-              <div class="pd-ss-grid">
-                <div class="pd-ss-item">[ 메인 화면 ]</div>
-                <div class="pd-ss-item">[ 핵심 기능 화면 ]</div>
-                <div class="pd-ss-item">[ 결과 화면 ]</div>
-              </div>
-              <p style="font-size:12px;color:var(--fg-4);margin-top:12px;text-align:center;">
-                스크린샷은 준비 중입니다. <a href={p.demoUrl} target="_blank" rel="noopener noreferrer">Live Demo</a>에서 실제 서비스를 확인할 수 있습니다.
-              </p>
+              {p.screenshots?.length ? (
+                <div class="pd-ss-grid">
+                  {p.screenshots.map((ss) => (
+                    <figure class="pd-ss-item">
+                      <a href={ss.src} target="_blank" rel="noopener noreferrer">
+                        <img src={ss.src} alt={`${p.title} ${ss.caption}`} loading="lazy" />
+                      </a>
+                      <figcaption>{ss.caption}</figcaption>
+                    </figure>
+                  ))}
+                </div>
+              ) : (
+                <p style="font-size:12px;color:var(--fg-4);text-align:center;">스크린샷은 준비 중입니다.</p>
+              )}
             </section>
 
             {/* 08 TROUBLESHOOTING */}

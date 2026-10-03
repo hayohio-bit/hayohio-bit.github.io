@@ -1,4 +1,9 @@
 // 프로젝트 데이터의 양식을 엄격하게 통일하기 위한 타입 정의
+export interface Screenshot {
+  src: string;            // 사이트 루트 기준 이미지 경로
+  caption: string;        // 이미지 설명 (alt 및 캡션)
+}
+
 export interface Project {
   id: string;             // 프로젝트 고유 ID
   slug: string;           // hash 라우팅용 slug
@@ -12,6 +17,7 @@ export interface Project {
   demoUrl?: string;       // 배포/데모 URL (선택)
   details: string[];      // 주요 구현 내용 및 성과
   challenge?: string;     // 핵심 도전 과제
+  screenshots?: Screenshot[]; // 화면 캡처 (public/screenshots/ 아래 파일)
   featured: boolean;      // 메인 프로젝트 여부
 }
 
@@ -37,6 +43,12 @@ export const PROJECTS: Project[] = [
       'BCrypt JVM 워밍업으로 t2.micro 환경 첫 요청 지연 방지',
     ],
     challenge: '5만 건 공공데이터 실연동 + PostGIS 공간 검색 + AI 마이크로서비스 + 결제 — 복합 기술 스택 통합',
+    screenshots: [
+      { src: '/screenshots/daypoo/01-main-hero.jpg', caption: '메인 화면' },
+      { src: '/screenshots/daypoo/03-map.jpg', caption: '화장실 지도' },
+      { src: '/screenshots/daypoo/06-toilet-detail.jpg', caption: '화장실 상세' },
+      { src: '/screenshots/daypoo/07-swagger.jpg', caption: 'Swagger API 문서' },
+    ],
     featured: true,
   },
   {
@@ -58,6 +70,12 @@ export const PROJECTS: Project[] = [
       'Docker Compose + start.bat 통합 실행 → 원커맨드 개발 환경 구축',
     ],
     challenge: '추상적인 "용어 번역" 요구를 AI, 캐시 전략, 도메인 모델, 실시간 알림으로 구체화하는 설계',
+    screenshots: [
+      { src: '/screenshots/syncbridge/04-dashboard.jpg', caption: '대시보드' },
+      { src: '/screenshots/syncbridge/06-kanban.jpg', caption: '칸반 보드' },
+      { src: '/screenshots/syncbridge/10-jargon-tooltip.jpg', caption: '직무별 용어 해설' },
+      { src: '/screenshots/syncbridge/12-analytics.jpg', caption: '데이터 분석' },
+    ],
     featured: true,
   },
   {
@@ -79,6 +97,12 @@ export const PROJECTS: Project[] = [
       'Springdoc OpenAPI(Swagger UI) API 문서화 + 공통 ApiResponse 응답 포맷 통일',
     ],
     challenge: '"노트 간 연결"이라는 추상적 요구를 데이터 모델·API·UI·AI 확장까지 포함하는 구체적 설계로 구현',
+    screenshots: [
+      { src: '/screenshots/knotnote/03-dashboard.jpg', caption: '대시보드' },
+      { src: '/screenshots/knotnote/05-editor.jpg', caption: '메모 편집기' },
+      { src: '/screenshots/knotnote/06-graph.jpg', caption: '지식 그래프' },
+      { src: '/screenshots/knotnote/08-stats.jpg', caption: '통계 대시보드' },
+    ],
     featured: true,
   },
   {
@@ -102,6 +126,11 @@ export const PROJECTS: Project[] = [
       'Docker Multi-stage Build(Maven → Tomcat) + Render.com 배포',
     ],
     challenge: '"왜 Spring이 필요한가"를 직접 체감 — 프레임워크 없이 수동 관리하던 코드를 Spring으로 전환하며 구조적 차이를 코드 레벨에서 증명',
+    screenshots: [
+      { src: '/screenshots/spring-mvc/home.png', caption: '홈 화면' },
+      { src: '/screenshots/spring-mvc/board-list.png', caption: '게시판 목록' },
+      { src: '/screenshots/spring-mvc/login.png', caption: '로그인 화면' },
+    ],
     featured: true,
   },
   {
@@ -121,6 +150,10 @@ export const PROJECTS: Project[] = [
       '모바일/태블릿/데스크톱 완전 반응형 대응',
     ],
     challenge: 'Redux 전역 상태 관리 패턴 실습 — useSelector의 참조 동일성 문제를 createSelector로 해결한 경험',
+    screenshots: [
+      { src: '/screenshots/creative-archive/home.png', caption: '홈 화면' },
+      { src: '/screenshots/creative-archive/work.png', caption: '작업물 목록과 필터' },
+    ],
     featured: true,
   },
   {
@@ -142,6 +175,12 @@ export const PROJECTS: Project[] = [
       'GitHub Actions CI/CD — JAR + React dist 패키징 → EC2 SCP + systemd 자동 재시작',
     ],
     challenge: '공공데이터 포털 API 실연동 + 도메인 모델 재해석 설계',
+    screenshots: [
+      { src: '/screenshots/62dangnyang/landing.webp', caption: '메인 화면' },
+      { src: '/screenshots/62dangnyang/animals.webp', caption: '유기동물 목록' },
+      { src: '/screenshots/62dangnyang/animal-detail.webp', caption: '유기동물 상세' },
+      { src: '/screenshots/62dangnyang/admin.webp', caption: '관리자 화면' },
+    ],
     featured: false,
   },
   {
@@ -161,6 +200,12 @@ export const PROJECTS: Project[] = [
       '좌측 코드 에디터 + 중앙 React Flow 캔버스 + 우측 스타일 패널 3분할 레이아웃',
     ],
     challenge: '라이브러리 내부 DOM 구조 의존 파싱의 한계를 인식 — DSL 파싱·상태 모델링·뷰 렌더링 분리 아키텍처 인사이트',
+    screenshots: [
+      { src: '/screenshots/mermaid-studio/02-flowchart.jpg', caption: '플로우차트 편집' },
+      { src: '/screenshots/mermaid-studio/03-node-panel.jpg', caption: '노드 스타일 패널' },
+      { src: '/screenshots/mermaid-studio/05-dark-mode.jpg', caption: '다크 모드' },
+      { src: '/screenshots/mermaid-studio/06-sequence.jpg', caption: '시퀀스 다이어그램' },
+    ],
     featured: false,
   },
   {
@@ -180,6 +225,9 @@ export const PROJECTS: Project[] = [
       '설치 없이 실행 가능한 포터블 exe 배포',
     ],
     challenge: '불편함을 직접 도구로 만드는 개발자 마인드셋 — 문제 인식 → 설계 → 구현 → 배포',
+    screenshots: [
+      { src: '/screenshots/portmanager/screenshot.png', caption: '포트 목록과 검색' },
+    ],
     featured: false,
   },
 ];

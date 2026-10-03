@@ -132,7 +132,10 @@
 
 /* Screenshots */
 .pd-ss-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
-.pd-ss-item{background:var(--bg-2);border:1px solid var(--border-2);border-radius:var(--r-lg);padding:48px 24px;text-align:center;color:var(--fg-4);font-family:var(--font-mono);font-size:13px;cursor:pointer;transition:border-color .2s}
+.pd-ss-item{margin:0;background:var(--bg-2);border:1px solid var(--border-2);border-radius:var(--r-lg);overflow:hidden;transition:border-color .2s}
+.pd-ss-item a{display:block}
+.pd-ss-item img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top}
+.pd-ss-item figcaption{padding:10px 14px;font-family:var(--font-mono);font-size:12px;color:var(--fg-3);border-top:1px solid var(--border-2)}
 .pd-ss-item:hover{border-color:var(--accent-line)}
 
 /* Troubleshooting Accordion */
